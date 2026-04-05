@@ -57,7 +57,7 @@
 					<div class="text text-center">
 						<h1>김영인</h1>
 						<h2 class="text-primary"><u>
-							AI Engineer
+							LLMOps Engineer
 						</u></h2>
 					</div>
 				</div>
@@ -86,9 +86,9 @@
 							<h1 class="big">About</h1>
 							<h2 class="mb-4">About Me</h2>
 							<p>
-								<b>ML 모델 연구부터 ML 시스템 설계 & 구축까지,<br />
-									전사 ML 플랫폼을 설계하고 구현하여<br /> 
-									조직의 생산성을 혁신하는 AI Engineer 입니다.</b>
+								<b>LLM 추론 서버 설계·최적화부터 서빙 인프라 운영까지,<br />
+									대규모 GPU 기반 AI 서빙 시스템을 구축하고<br />
+									모델을 프로덕션에 안정적으로 배포하는 LLMOps Engineer 입니다.</b>
 							</p>
 							<ul class="about-info mt-4 px-md-0 px-2">
 								<li class="d-flex"><span>Name:</span> <span>김영인</span></li>
@@ -133,50 +133,41 @@
 						<h2 class="heading ftco-animate"><b>Stack</b></h2>
 						<div class="animate-box ftco-animate ">
 							<p>
-							<h5><b class="text-primary">AI/ML Engineering</b></h5>
-							<div class="btn btn-outline-secondary">
-								<h6>Pytorch</h6>
-							</div>
+							<h5><b class="text-primary">LLM Serving & Optimization</b></h5>
 							<div class="btn btn-outline-secondary">
 								<h6>vLLM</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>Pytriton / TensorRT</h6>
+								<h6>TensorRT / TensorRT-LLM</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>Pytorch-Lightning</h6>
+								<h6>PyTriton</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>Onnxruntime</h6>
+								<h6>Onnxruntime (양자화/직렬화)</h6>
+							</div>
+							<div class="btn btn-outline-secondary">
+								<h6>Pytorch</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
 								<h6>Transformers (HuggingFace)</h6>
 							</div>
-							<div class="btn btn-outline-secondary">
-								<h6>LangGraph</h6>
-							</div>
-							<div class="btn btn-outline-secondary">
-								<h6>GPT-4o / Graph-RAG</h6>
-							</div>
 							<br><br>
-							<h5><b class="text-primary">Platform & Infrastructure</b></h5>
+							<h5><b class="text-primary">Observability & Infrastructure</b></h5>
 							<div class="btn btn-outline-secondary">
-								<h6>AWS (EC2, S3)</h6>
+								<h6>Prometheus / Grafana</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
 								<h6>Docker / Docker-Compose</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
+								<h6>AWS (EC2, S3)</h6>
+							</div>
+							<div class="btn btn-outline-secondary">
 								<h6>Airflow</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>Grafana / Prometheus</h6>
-							</div>
-							<div class="btn btn-outline-secondary">
 								<h6>MLFlow</h6>
-							</div>
-							<div class="btn btn-outline-secondary">
-								<h6>PostgreSQL / Neo4j</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
 								<h6>Celery / Redis</h6>
@@ -185,16 +176,16 @@
 
 							<h5><b class="text-primary">Backend & System Programming</b></h5>
 							<div class="btn btn-outline-secondary">
-								<h6>FastAPI / Python</h6>
+								<h6>Python / FastAPI</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
 								<h6>C++ (Multi-threading)</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>RESTful / WebSocket API</h6>
+								<h6>LangGraph / Graph-RAG</h6>
 							</div>
 							<div class="btn btn-outline-secondary">
-								<h6>Bash Script</h6>
+								<h6>RESTful / WebSocket API</h6>
 							</div>
 							</p>
 						</div>
@@ -206,87 +197,41 @@
 								<span class="flaticon-ideas"></span>
 							</div>
 							<div class="text pl-3">
-								<span class="date">2026.01 ~ 현재 (<span class="duration" data-start="2026-01" data-ongoing="true"></span>)</span>
-								<div class="d-flex">
-									<h2>Graph-RAG 기반 AI 강의 정리 서비스 (AI 타임컷)</h2>
-								</div>
-								<div class="project img ftco-animate d-flex justify-content-center align-items-center img-content"
-									style="background-image: url(images/ai_timecut_pipeline.png);"></div>
-								<div>
-									<p>
-									<h5> <b class="text-primary">목표 </b></h5>
-									LLM으로 교재를 Entity-Relationship Knowledge Graph로 변환하고, Graph Communities 기반 RAG로 강의노트·문제·마인드맵을 자동 생성하는 교육 AI 서비스 구축
-								</p>
-								</div>
-								<div>
-									<p>
-									<h5> <b class="text-primary">Knowledge Graph 구축 </b></h5>
-									<div>• GPT-4o로 교재 텍스트에서 Entity-Relationship을 추출하여 Knowledge Graph 자동 생성</div>
-									<div>• Entity 정규화(Normalizer) → 중복 제거(Deduplicator) → 검증(Validator) 파이프라인으로 Entity 중복 77% 감소 (300→70개)</div>
-									<div>• Relation 생성 → 분류(Classifier) → 방향 검증 → 충돌 해소(Conflict Resolver) 파이프라인으로 고품질 Graph 확보</div>
-									<div>• Graph 규모: 노드 700개 / 엣지 2,300개, Neo4j에 적재</div>
-									<div><br></div>
-									<h5> <b class="text-primary">Graph-RAG 기반 콘텐츠 생성 </b></h5>
-									<div>• Graph Communities 단위로 컨텍스트를 구성하여 강의 핵심 추출 정확도 향상</div>
-									<div>• LangGraph 멀티 브랜치 워크플로우로 강의노트·문제·마인드맵 병렬 생성, 속도 2배 개선</div>
-									<div>• Human eval 기반 품질 평가 체계 구축, AI 평가에서 놓친 Relationship 오류 해결</div>
-									<div><br></div>
-									<h5> <b class="text-primary">제품화 & 협업 </b></h5>
-									<div>• PM + AI 파이프라인 설계 (2인 팀), 과학교과서 PoC → 중학팀 승인 → 제품화 킥오프 달성</div>
-									</p>
-								</div>
-								<div>
-									<p>
-									<h5><b class="text-primary">기술 스택</b></h5>
-									<div><b>AI:</b> GPT-4o, LangGraph, Graph-RAG, Graph Communities</div>
-									<div><b>인프라:</b> Neo4j (Cypher), FastAPI</div>
-								</div>
-								</p>
-							</div>
-						</div>
-						<div class="resume-wrap d-flex ftco-animate text-black">
-							<div class="icon d-flex align-items-center justify-content-center">
-								<span class="flaticon-ideas"></span>
-							</div>
-							<div class="text pl-3">
 								<span class="date">2025.03 ~ 2025.12 (9 개월)</span>
 								<div class="d-flex">
-									<h2>대규모 TTS AI 추론 플랫폼 설계 및 구축</h2>
+									<h2>LLM 기반 대규모 추론 서버 설계·배포 및 운영</h2>
 								</div>
-								<!-- <span class="position">미디어젠</span> -->
 								<div class="project img ftco-animate d-flex justify-content-center align-items-center img-content"
 									style="background-image: url(images/CV2_TTS_Demo.png);"></div>
 								<div>
 									<p>
 									<h5> <b class="text-primary">목표 </b></h5>
-									전사 TTS 서비스를 위한 확장 가능한 AI 추론 인프라 구축 및 실시간 서비스화
+									GPU 6대·4모델 규모의 LLM 추론 서버를 설계하고, 동시 400명 트래픽을 안정적으로 처리하는 프로덕션 서빙 인프라 구축
 								</p>
 								</div>
 								<div>
 									<p>
-									<h5> <b class="text-primary">AI 시스템 설계 & 구축 </b></h5>
-									<div>• FE(웹 데모) → BE(FastAPI) → 인프라(AWS, Docker) 전 주기 설계 및 구현</div>
-									<div>• vLLM, PyTriton, TensorRT 최적화로 RTF 30% 개선(1.0→0.7), 동시 400명 서빙</div>
-									<div>• 월 비용 74% 절감 (1,700만→450만), GPU 6대·4모델 규모 서빙 인프라 구축</div>
-									<div>• 부하테스트, 시스템 모니터링, 로깅 체계 구축으로 운영 안정성 확보</div>
-									<div>• Docker Compose, 형상관리로 배포 자동화 및 팀 생산성 향상</div>
+									<h5> <b class="text-primary">LLM 추론 서버 설계·최적화 </b></h5>
+									<div>• vLLM, PyTriton 기반 LLM 추론 서버 아키텍처 설계 및 배포</div>
+									<div>• TensorRT 모델 최적화로 RTF 30% 개선 (1.0→0.7), GPU 활용률 극대화</div>
+									<div>• 8개 LLM 모델 비교 분석, 양자화·직렬화 적용으로 서빙 효율 최적화</div>
+									<div>• 동시 400명 서빙 가능한 대용량 트래픽 처리 아키텍처 설계</div>
 									<div><br></div>
-									<h5> <b class="text-primary">AI 모델 개발 </b></h5>
-									<div>• 8개 LLM 기반 TTS 모델 연구, 분석 → Zero-Shot 모델 선정으로 데이터 요구량 1080배 절감</div>
-									<div>• 경량 VAD를 통해 생성형 합성된 음성의 안정성 부여, </div>
-									<div>• 문장 단위 추론 파이프라인 구축으로 음질 품질 개선</div>
-									<div>• 한영 전처리 모듈 개발로 다국어 지원 TTS 시스템 구현</div>
+									<h5> <b class="text-primary">Observability & 안정적 운영 </b></h5>
+									<div>• 부하테스트 + 시스템 모니터링 + 로깅 체계로 서비스 신뢰성 확보</div>
+									<div>• Docker Compose 기반 배포 자동화, 형상관리로 재현 가능한 배포 파이프라인 구축</div>
+									<div>• 월 인프라 비용 74% 절감 (1,700만→450만), GPU 리소스 최적화</div>
 									<div><br></div>
-									<h5> <b class="text-primary">협업 & 사용자 경험 </b></h5>
-									<div>• 웹 기반 데모 플랫폼 구축으로 비개발자도 모델 테스트 가능한 환경 제공</div>
-									<div>• 팀원 대상 API 문서화 및 온보딩 가이드 작성으로 시스템 접근성 향상</div>
+									<h5> <b class="text-primary">서비스 연동 </b></h5>
+									<div>• FE(데모) → BE(FastAPI) → 추론 서버(vLLM/PyTriton) E2E 서빙 파이프라인 구축</div>
+									<div>• API 문서화 및 온보딩 가이드 작성으로 팀 생산성 향상</div>
 									</p>
 								</div>
 								<div>
 									<p>
 									<h5><b class="text-primary">기술 스택</b></h5>
-									<div><b>플랫폼:</b> AWS, Docker-Compose, FastAPI, Gradio</div>
-									<div><b>AI/ML:</b> Pytorch, vLLM, Pytriton, TensorRT, Onnxruntime, Transformers</div>
+									<div><b>추론 서버:</b> vLLM, PyTriton, TensorRT, Onnxruntime</div>
+									<div><b>인프라:</b> AWS (GPU), Docker-Compose, FastAPI, Prometheus/Grafana</div>
 								</div>
 								</p>
 							</div>
@@ -340,7 +285,7 @@
 							<div class="text pl-3">
 								<span class="date">2023.05-2023.11 (8 개월)</span>
 								<div class="d-flex">
-									<h2>VITS 기반 자연스럽게 발화하는 TTS 모델 개발</h2>
+									<h2>LLM 모델 최적화 및 서빙 시스템 구축 (VITS TTS)</h2>
 								</div>
 								<span class="position">미디어젠</span>
 								<div class="project img ftco-animate d-flex justify-content-center align-items-center img-content"
@@ -348,28 +293,24 @@
 								<div>
 									<p>
 									<h5> <b class="text-primary">목표 </b></h5>
-									기존 모델을 대체하는 새로운 Text-To-Speech 모델 개발<br>
-									기존 모델의 Legacy와 History가 방대하여, 이를 개선하고자 새 모델을 개발</p>
+									딥러닝 모델의 다중 GPU 훈련 최적화 및 경량화된 추론 서빙 시스템 구축</p>
 								</div>
 								<div>
 									<p>
-									<h5> <b class="text-primary">모델 연구 & 선정 </b></h5>
-									<div>• 관련 논문 12편을 비교 분석하고, Github내 모델 Repository를 조사</div>
-									<div>• MOS Score와 I-RTF가 2위이고, 공식 Repository가 있어 가장 안정적인 성능을 보장하는 모델인 VITS를 선정</div>
+									<h5> <b class="text-primary">모델 최적화 & 다중 GPU 훈련 </b></h5>
+									<div>• 12편 논문 비교 분석, MOS Score/I-RTF 기반 최적 모델 선정</div>
+									<div>• DDP 다중 GPU 훈련으로 훈련 시간 3주→5일 단축 (약 76% 감소)</div>
+									<div>• Hydra 기반 실험 설정 관리, logger 연동으로 실험 추적 체계 구축</div>
 									<div><br></div>
-									<h5> <b class="text-primary">모델 개발 & 최적화 </b></h5>
-									<div>• DDP를 이용하여 다중 GPU 훈련을 통해 기존 모델 훈련시간과 비교하여 3주에서 5일로 빨라짐</div>
-									<div>• 초중종성으로 음절을 분리한 토크나이저 활용, 발음을 세분화 시켜 입력하여 더 자연스러운 음성을 생성</div>
-									<div>• Hydra를 이용하여 logger와의 연동을 통해 실험을 쉽게 모니터링 할 수 있게 변경</div>
-									<div><br></div>
-									<h5> <b class="text-primary">추론 시스템 구축 </b></h5>
-									<div>• Gradio를 이용하여 TTS 모델을 Onnxruntime으로 직렬화 하여 Web으로 제공</div>
+									<h5> <b class="text-primary">모델 직렬화 & 서빙 </b></h5>
+									<div>• Onnxruntime 직렬화로 모델 경량화 및 추론 속도 최적화</div>
+									<div>• Gradio 기반 추론 서빙 시스템 구축, 웹 API로 모델 서빙</div>
 									</p>
 								</div>
 								<div>
 									<p>
 									<h5><b class="text-primary">기술 스택</b></h5>
-									<div>기술: Pytorch-Lightning, Hydra, Docker, Gradio, Onnxruntime</div>
+									<div>기술: Pytorch-Lightning (DDP), Onnxruntime, Hydra, Docker, Gradio</div>
 								</div>
 								</p>
 							</div>
@@ -469,21 +410,20 @@
 						<div class="resume-wrap ftco-animate text-black">
 							<div class="text pl-3">
 								<span class="date">2024.11 - </span>
-								<h2>AI Engineer</h2>
+								<h2>LLMOps / AI Engineer</h2>
 								<span class="position">아이스크림 에듀, 기술연구소</span>
-								<p>AI 모델을 응용하여 PoC 및 상용 서비스 개발 (TTS, LLM)<br /></p>
+								<p>LLM 추론 서버 설계·배포·운영 및 LLM 기반 AI 서비스 파이프라인 구축<br /></p>
 								<b class="text-primary">주요 업무 </b>
 								<div>
-									<div> <b> Graph-RAG 기반 AI 강의 정리 서비스 (AI 타임컷) </b> </div>
-									<div>- <b>E2E 파이프라인:</b> 교재→GPT-4o Graph→Neo4j→LangGraph 산출물 생성 파이프라인 설계</div>
-									<div>- <b>품질 최적화:</b> 텍스트 정규화로 Entity 중복 77% 감소, Human eval 품질 평가 체계 구축</div>
-									<div>- <b>제품화:</b> PM으로 PoC → 중학팀 승인 → 제품화 킥오프 주도 (2인 팀)</div>
+									<div> <b> LLM 추론 서버 설계·배포 및 안정적 운영 </b> </div>
+									<div>- <b>추론 서버:</b> vLLM, PyTriton 기반 LLM 추론 서버 설계, GPU 6대·4모델 규모 서빙</div>
+									<div>- <b>모델 최적화:</b> TensorRT 양자화/직렬화로 RTF 30% 개선, GPU 활용률 극대화</div>
+									<div>- <b>비용 절감:</b> 서빙 최적화로 월 인프라 비용 74% 절감 (1,700만→450만)</div>
+									<div>- <b>Observability:</b> 모니터링·로깅·부하테스트 체계 구축으로 서비스 신뢰성 확보</div>
 									<div><br></div>
-									<div> <b> 대규모 TTS AI 추론 플랫폼 설계 및 구축 </b> </div>
-									<div>- <b>TTS 추론 서버 구축:</b> FE(데모) → BE(FastAPI) → Infra(AWS, Docker) 전 주기 설계 및 배포</div>
-									<div>- <b>성능 최적화:</b> RTF 30% 개선(1.0→0.7), 동시 400명 서빙, 월 비용 74% 절감</div>
-									<div>- <b>워크플로우 자동화:</b> Docker Compose 기반 배포 자동화, 팀 온보딩 생산성 향상</div>
-									<div>- <b>AI 모델 연구:</b> LLM 기반 TTS 모델 8종 분석, Zero-Shot 모델로 데이터 요구량 1080배 절감</div>
+									<div> <b> LLM 기반 AI 파이프라인 구축 (Graph-RAG) </b> </div>
+									<div>- <b>LLM 파이프라인:</b> GPT-4o → Graph 생성 → Neo4j → LangGraph 산출물 E2E 자동화</div>
+									<div>- <b>품질 자동화:</b> Entity 중복 77% 감소, Human eval 품질 평가 체계 구축</div>
 								</div>
 								</p>
 							</div>
@@ -499,15 +439,15 @@
 						<div class="resume-wrap ftco-animate text-black">
 							<div class="text pl-3">
 								<span class="date">2023.05 - 2024.03(10개월)</span>
-								<h2>AI Engineer</h2>
+								<h2>LLMOps / AI Engineer</h2>
 								<span class="position">미디어젠, AIMZ R&D 그룹</span>
-								<p>AI 훈련 플랫폼 구축 및 TTS/NLU 모델 연구<br /></p>
+								<p>ML 모델 훈련 파이프라인 자동화 및 모델 서빙 시스템 구축<br /></p>
 								<b class="text-primary">주요 업무 </b>
 								<div>
-									<div>- <b>ML 플랫폼 구축:</b> Airflow 기반 자동화 훈련 파이프라인 설계, MLFlow/Grafana로 모니터링 시스템 구축</div>
-									<div>- <b>인프라 최적화:</b> DinD 도입으로 격리된 실행 환경 제공, 시스템 안정성 향상</div>
-									<div>- <b>AI 모델 개발:</b> VITS TTS 모델 개발로 훈련 속도 3배 단축</div>
-									<div>- <b>사용자 경험:</b> 웹 UI 제공으로 비개발자도 모델 훈련 가능한 환경 구축</div>
+									<div>- <b>훈련 파이프라인:</b> Airflow 기반 전처리→훈련→평가 자동화, MLFlow 모델 버전 관리</div>
+									<div>- <b>Observability:</b> Prometheus + Grafana 실시간 GPU/리소스 모니터링 대시보드 구축</div>
+									<div>- <b>컨테이너 인프라:</b> DinD 도입, 격리된 실행 환경으로 멀티 유저 동시 훈련 지원</div>
+									<div>- <b>모델 최적화:</b> DDP 다중 GPU 훈련으로 훈련 시간 76% 단축 (3주→5일)</div>
 								</div>
 								</p>
 							</div>
@@ -515,15 +455,15 @@
 						<div class="resume-wrap d-flex ftco-animate text-black">
 							<div class="text pl-3">
 								<span class="date">2022.01 - 2023.04(1년 4개월)</span>
-								<h2>AI Engineer</h2>
+								<h2>ML Engineer</h2>
 								<span class="position">Cloud & AI Platform Group</span>
-								<p>NLU(NER) 엔진 및 VAD 모델 연구 개발<br /></p>
+								<p>모델 양자화·직렬화 최적화 및 서빙 시스템 개발<br /></p>
 								<b class="text-primary">주요 업무 </b>
 								<div>
-										<div>- <b>NLU 모델 개발:</b> Pre-trained 한국어 BERT 파인튜닝, Edit-Distance 알고리즘으로 인식률 향상</div>
-										<div>- <b>데이터 처리:</b> Rule 기반 문장 생성기로 데이터 증강, Corpus 패턴 분석으로 전처리 최적화</div>
-										<div>- <b>VAD 모델 최적화:</b> 직렬화/양자화로 I-RTF 60% 향상, 용량 60% 축소, 추론 속도 60% 개선</div>
-										<div>- <b>웹 서비스:</b> FastAPI로 모델 웹 제공, 팀 내 성능 및 개발 상황 공유</div>
+										<div>- <b>모델 최적화:</b> 양자화/직렬화로 I-RTF 60% 향상, 모델 용량 60% 축소, 추론 속도 60% 개선</div>
+										<div>- <b>모델 서빙:</b> FastAPI 기반 모델 서빙 API 구축, 팀 내 모델 접근성 향상</div>
+										<div>- <b>NLU 모델:</b> Pre-trained BERT 파인튜닝, Edit-Distance 보정으로 인식률 향상</div>
+										<div>- <b>데이터 파이프라인:</b> Rule 기반 문장 생성기로 데이터 22.5배 증강, 전처리 자동화</div>
 								</div>
 								</p>
 							</div>
