@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-kim-youngin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "scss": "sass scss/style.scss css/style.css --style=compressed --no-source-map",
+    "scss:watch": "sass scss/style.scss css/style.css --watch --style=expanded",
+    "build": "npm run scss"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

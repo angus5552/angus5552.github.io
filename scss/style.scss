@@ -10,6 +10,116 @@ $darken: #232931;
 $primary: #3e64ff;
 $secondary: #a0f669;
 
+// === Dark Mode CSS Custom Properties ===
+:root {
+	// 배경 계층
+	--bg-body: #0f1117;
+	--bg-surface: #1a1d27;
+	--bg-elevated: #232931;
+	--bg-overlay: rgba(15, 17, 23, 0.95);
+
+	// 텍스트 계층
+	--text-primary: #e8e8ed;
+	--text-secondary: #a0a3b1;
+	--text-muted: #6b6f7e;
+	--text-inverse: #0f1117;
+
+	// 브랜드 색상
+	--color-primary: #{$primary};
+	--color-primary-light: #5a7fff;
+	--color-secondary: #{$secondary};
+
+	// 보더/구분선
+	--border-color: rgba(255, 255, 255, 0.1);
+	--border-color-strong: rgba(255, 255, 255, 0.2);
+
+	// 그림자
+	--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+	--shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+	// 네비게이션
+	--navbar-text: #e8e8ed;
+	--navbar-bg-scrolled: #1a1d27;
+
+	// 푸터
+	--footer-bg: #0a0b0f;
+}
+
+// === Light Mode ===
+[data-theme="light"] {
+	--bg-body: #ffffff;
+	--bg-surface: #f8f9fa;
+	--bg-elevated: #e9ecef;
+	--bg-overlay: rgba(255, 255, 255, 0.95);
+
+	--text-primary: #212529;
+	--text-secondary: #6c757d;
+	--text-muted: #adb5bd;
+	--text-inverse: #ffffff;
+
+	--color-primary: #{$primary};
+	--color-primary-light: #2a4edb;
+	--color-secondary: #{$secondary};
+
+	--border-color: rgba(0, 0, 0, 0.1);
+	--border-color-strong: rgba(0, 0, 0, 0.2);
+
+	--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+	--shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+	--navbar-text: #212529;
+	--navbar-bg-scrolled: #ffffff;
+
+	--footer-bg: #212529;
+}
+
+// 테마 토글 버튼
+.theme-toggle {
+	position: fixed;
+	bottom: 30px;
+	right: 30px;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	border: 1px solid var(--border-color-strong);
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	font-size: 20px;
+	cursor: pointer;
+	z-index: 999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.3s ease;
+	box-shadow: var(--shadow-md);
+	&:hover {
+		background: var(--color-primary);
+		color: #fff;
+		border-color: var(--color-primary);
+	}
+}
+
+// Bootstrap 다크모드 오버라이드
+.shadow {
+	box-shadow: var(--shadow-md) !important;
+}
+.text-black {
+	color: var(--text-primary) !important;
+}
+.bg-white {
+	background-color: var(--bg-surface) !important;
+}
+.btn-outline-secondary {
+	color: var(--text-secondary);
+	border-color: var(--border-color-strong);
+	&:hover {
+		background: var(--bg-elevated);
+		color: var(--text-primary);
+		border-color: var(--border-color-strong);
+	}
+}
 
 
 @mixin border-radius($radius) {
@@ -32,11 +142,11 @@ html {
 }
 body {
 	font-family: $font-primary;
-	background: $white;
+	background: var(--bg-body);
 	font-size: 16px;
 	line-height: 1.8;
 	font-weight: 400;
-	color: lighten($black,60%);
+	color: var(--text-secondary);
 	&.menu-show {
 		overflow: hidden;
 		position: fixed;
@@ -49,14 +159,14 @@ a {
 	color: $primary;
 	&:hover, &:focus {
 		text-decoration: none;
-		color: $primary;
+		color: var(--color-primary-light);
 		outline: none !important;
 	}
 }
 h1, h2, h3, h4, h5,
 .h1, .h2, .h3, .h4, .h5 {
 	line-height: 1.5;
-	color: rgba(0,0,0,1);
+	color: var(--text-primary);
 	font-weight: 400;
 }
 
@@ -72,9 +182,8 @@ h1, h2, h3, h4, h5,
 	left: 0;
 	right: 0;
 	z-index: 3;
-	// padding-top: 30px;
 	@include media-breakpoint-down(md) {
-		background: $black!important;
+		background: var(--bg-elevated)!important;
 		position: relative;
 		top: 0;
 		padding-top: 0;
@@ -91,21 +200,20 @@ h1, h2, h3, h4, h5,
 	}
 
 	.navbar-brand {
-		color: $black;
+		color: var(--navbar-text);
 		padding-top: .7rem;
 		padding-bottom: .7rem;
 		&:hover, &:focus{
-			color: $black !important;
+			color: var(--navbar-text) !important;
 		}
 		@include media-breakpoint-down(md){
 			color: $white;
 		}
 	}
-	
+
 	.navbar-nav {
 		@include media-breakpoint-down(md){
 			padding-bottom: 20px;
-			// margin-left: 20px !important;
 			margin-right: 0;
 		}
 		> .nav-item {
@@ -115,7 +223,7 @@ h1, h2, h3, h4, h5,
 				padding-bottom: .7rem;
 				padding-left: 20px;
 				padding-right: 20px;
-				color: $black;
+				color: var(--navbar-text);
 				font-weight: 400;
 				opacity: 1!important;
 				span {
@@ -166,7 +274,7 @@ h1, h2, h3, h4, h5,
 					color: $white;
 				}
 			}
-			
+
 			&.cta {
 				> a {
 					color: $white;
@@ -194,7 +302,7 @@ h1, h2, h3, h4, h5,
 					}
 				}
 			}
-			
+
 				.nav-link {
 					&.active {
 					background: transparent;
@@ -209,7 +317,7 @@ h1, h2, h3, h4, h5,
 					}
 				}
 			}
-			
+
 			@include media-breakpoint-down(md){
 				&.active {
 					> a {
@@ -233,19 +341,19 @@ h1, h2, h3, h4, h5,
 			outline: none !important;
 		}
 	}
-	
+
 	&.scrolled  {
 		position: fixed;
 		right: 0;
 		left: 0;
 		top: 0;
 		margin-top: -130px;
-		background: $white!important;
-		box-shadow: 0 0 10px 0 rgba(0,0,0,.1);
+		background: var(--navbar-bg-scrolled)!important;
+		box-shadow: var(--shadow-sm);
 		padding: 0 15px;
 		.nav-item {
 			> .nav-link{
-				color: $black !important;
+				color: var(--navbar-text) !important;
 				@include media-breakpoint-down(md){
 					padding-left: 0 !important;
 					padding-right: 0 !important;
@@ -293,8 +401,8 @@ h1, h2, h3, h4, h5,
 
 		.navbar-toggler {
 			border: none;
-			color: rgba(0,0,0,.5)!important;
-			border-color: rgba(0,0,0,.5)!important;
+			color: rgba(255,255,255,.5)!important;
+			border-color: rgba(255,255,255,.5)!important;
 			cursor: pointer;
 			text-transform: uppercase;
 			font-size: 16px;
@@ -302,7 +410,7 @@ h1, h2, h3, h4, h5,
 
 		}
 		.nav-link {
-			color: $black!important;
+			color: var(--navbar-text)!important;
 			&.active {
 				color: $primary!important;
 			}
@@ -312,11 +420,11 @@ h1, h2, h3, h4, h5,
 			transition: .3s all ease-out;
 		}
 		&.sleep {
-			transition: .3s all ease-out;	
+			transition: .3s all ease-out;
 		}
 
 		.navbar-brand {
-			color: $black;
+			color: var(--navbar-text);
 			padding-top: 1rem;
 			padding-bottom: 1rem;
 			font-size: 24px;
@@ -401,7 +509,7 @@ h1, h2, h3, h4, h5,
 		strong{
 			font-weight: 700;
 			a{
-				color: $black;
+				color: var(--text-primary);
 			}
 		}
 	}
@@ -412,9 +520,9 @@ h1, h2, h3, h4, h5,
 		font-weight: 600;
 		text-transform: uppercase;
 		span{
-			color: rgba(0,0,0,.8);
+			color: var(--text-secondary);
 			i{
-				color: rgba(0,0,0,.8);
+				color: var(--text-secondary);
 			}
 			a{
 				color: $primary;
@@ -429,7 +537,7 @@ h1, h2, h3, h4, h5,
 	}
 	.bread{
 		font-weight: 700;
-		color: $black;
+		color: var(--text-primary);
 		font-size: 60px;
 	}
 }
@@ -448,14 +556,11 @@ h1, h2, h3, h4, h5,
    width: 70px;
    height: 70px;
    border: 1px solid transparent;
-   // @include border-radius(50%);
-   // background: $primary;
    cursor: pointer;
    position: relative;
    text-align: center;
    margin: 0 auto;
    display: block;
-   // z-index: 0;
    &:after{
    	position: absolute;
    	top: 0;
@@ -463,7 +568,7 @@ h1, h2, h3, h4, h5,
    	right: 0;
    	bottom: 0;
    	content: '';
-   	background: lighten($primary,34.3%);
+   	background: rgba(62, 100, 255, 0.15);
    	z-index: -1;
    	transform: rotate(45deg);
    }
@@ -549,13 +654,12 @@ h1, h2, h3, h4, h5,
 
 
 
-
 .bg-light {
-	background: #f8f9fa!important;
+	background: var(--bg-surface)!important;
 }
 
 .bg-dark {
-	background: #191919!important;
+	background: var(--bg-elevated)!important;
 }
 
 .bg-primary{
@@ -567,10 +671,9 @@ h1, h2, h3, h4, h5,
 .btn {
 	cursor: pointer;
 	@include border-radius(40px);
-	// box-shadow: none!important;
-	-webkit-box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.09);
-	-moz-box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.09);
-	box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.09);
+	-webkit-box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.2);
+	-moz-box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.2);
+	box-shadow: 0px 24px 36px -11px rgba(0,0,0,0.2);
 	font-size: 12px;
 	text-transform: uppercase;
 	letter-spacing: 2px;
@@ -585,7 +688,7 @@ h1, h2, h3, h4, h5,
 		&:hover {
 			border: 1px solid $primary !important;
 			background: $primary !important;
-			color :$black !important;
+			color: var(--text-primary) !important;
 		}
 		&.btn-outline-primary {
 			border: 2px solid $primary !important;
@@ -619,13 +722,13 @@ h1, h2, h3, h4, h5,
 		}
 	}
 	&.btn-white {
-		background: $white !important;
-		border: 1px solid $white !important;
-		color: $black !important;
+		background: var(--bg-elevated) !important;
+		border: 1px solid var(--border-color-strong) !important;
+		color: var(--text-primary) !important;
 		&:hover {
-			border: 1px solid $black;
-			background: $white !important;
-			color :$white;
+			border: 1px solid var(--border-color-strong);
+			background: var(--bg-surface) !important;
+			color: var(--text-primary);
 		}
 		&.btn-outline-white {
 			border: 1px solid rgba(255,255,255,.5) !important;
@@ -666,7 +769,7 @@ h1, h2, h3, h4, h5,
 				width: calc(100% - 130px);
 				&:first-child{
 					font-weight: 600;
-					color: $black;
+					color: var(--text-primary);
 					width: 130px;
 				}
 			}
@@ -678,7 +781,7 @@ h1, h2, h3, h4, h5,
 				font-size: 20px;
 				span{
 					font-weight: 400;
-					color: $black;
+					color: var(--text-primary);
 				}
 				span.number{
 					font-weight: 600;
@@ -704,9 +807,8 @@ h1, h2, h3, h4, h5,
   	list-style: none;
   	margin-bottom: 10px;
   	a{
-  		color: $black;
+  		color: var(--text-secondary);
   		&.current {
-			  // border-bottom: 4px solid $primary;
 			  color: $primary;
 			  margin-left: 20px;
 			  position: relative;
@@ -744,13 +846,13 @@ h1, h2, h3, h4, h5,
 .resume-wrap{
 	width: 100%;
 	margin-bottom: 30px;
-	border-bottom: 1px solid rgba(0,0,0,.1);
+	border-bottom: 1px solid var(--border-color);
 	padding-bottom: 10px;
 	.icon{
 		width: 50px;
 		height: 50px;
 		background: $primary;
-		@include border-radius(50%);	
+		@include border-radius(50%);
 		span{
 			color: $white;
 			font-size: 28px;
@@ -762,7 +864,6 @@ h1, h2, h3, h4, h5,
 	.date{
 		font-weight: 700;
 		font-size: 16px;
-		color: rgba(0,0,0,.6);
 		color: $primary;
 	}
 	h2{
@@ -772,9 +873,7 @@ h1, h2, h3, h4, h5,
 	.position{
 		font-size: 18px;
 		font-weight: 700;
-		// letter-spacing: 3px;
-		// text-transform: uppercase;
-		color: $black;
+		color: var(--text-primary);
 	}
 }
 
@@ -796,7 +895,7 @@ h1, h2, h3, h4, h5,
 .services-1{
 	margin-bottom: 40px;
 	padding: 2em;
-	background: rgba(255,255,255,.1);
+	background: rgba(255,255,255,.05);
 	width: 100%;
 	.icon{
 		display: block;
@@ -815,11 +914,11 @@ h1, h2, h3, h4, h5,
 			letter-spacing: 3px;
 			text-transform: uppercase;
 			position: relative;
-			color: $black;
+			color: var(--text-primary);
 			&:after{
 				position: absolute;
 				bottom: -15px;
-				left: 0; 
+				left: 0;
 				right: 0;
 				content: '';
 				width: 30px;
@@ -844,7 +943,7 @@ h1, h2, h3, h4, h5,
 			color: $primary;
 		}
 		p{
-			color: rgba(0,0,0,.7);
+			color: var(--text-secondary);
 		}
 	}
 	&:hover{
@@ -855,9 +954,9 @@ h1, h2, h3, h4, h5,
 			}
 		}
 		h3{
-			color: $black;
+			color: $white;
 			&:after{
-				background: $black;
+				background: $white;
 			}
 		}
 	}
@@ -880,7 +979,7 @@ h1, h2, h3, h4, h5,
 .progress{
 	height: 10px;
 	box-shadow: none;
-	background: lighten($black,90%);
+	background: var(--bg-elevated);
 	overflow: visible;
 }
 .progress-bar{
@@ -888,7 +987,7 @@ h1, h2, h3, h4, h5,
 	box-shadow: none;
 	font-size: 12px;
 	line-height: 1.2;
-	color: $black;
+	color: var(--text-primary);
 	font-weight: 600;
 	position: relative;
 	overflow: visible;
@@ -910,7 +1009,7 @@ h1, h2, h3, h4, h5,
 		right: 0;
 		font-size: 16px;
 		font-weight: 500;
-		color: $black;
+		color: var(--text-primary);
 	}
 }
 
@@ -928,7 +1027,7 @@ h1, h2, h3, h4, h5,
 	  width: 100%;
 	  height: 100%;
 	  border-radius: 50%;
-	  border: 6px solid #eee;
+	  border: 6px solid var(--border-color);
 	  position: absolute;
 	  top: 0;
 	  left: 0;
@@ -1022,6 +1121,18 @@ h1, h2, h3, h4, h5,
 	margin-bottom: 0;
 	position: relative;
 	z-index: 0;
+	&.img-content{
+		height: auto;
+		min-height: 200px;
+		max-height: 500px;
+		background-size: contain;
+		background-position: center center;
+		background-repeat: no-repeat;
+		background-color: var(--bg-surface);
+		border-radius: 8px;
+		margin-bottom: 20px;
+		padding: 20px 0;
+	}
 	&.img-2{
 		height: 600px;
 		@include media-breakpoint-down(sm){
@@ -1112,7 +1223,6 @@ h1, h2, h3, h4, h5,
 		content: '';
 		width: 360%;
 		background: lighten($primary,10%);
-		// background: #333644;
 	}
 	@include media-breakpoint-down(sm){
 		background: transparent;
@@ -1126,13 +1236,14 @@ h1, h2, h3, h4, h5,
 
 .form-control {
 	height: 52px!important;
-	background: $white!important;
-	color: $black!important;
+	background: var(--bg-elevated)!important;
+	color: var(--text-primary)!important;
 	font-size: 18px;
 	border-radius: 5px;
 	box-shadow: none!important;
+	border-color: var(--border-color);
 	&:focus, &:active {
-		border-color: $black;
+		border-color: $primary;
 	}
 }
 textarea.form-control {
@@ -1189,14 +1300,14 @@ textarea.form-control {
 }
 
 .ftco-bg-dark {
-	background: #3c312e;
+	background: var(--bg-elevated);
 }
 
 
 
 .ftco-footer {
 	font-size: 16px;
-	background: $black;
+	background: var(--footer-bg);
 	padding: 7em 0;
 	z-index: 0;
 
@@ -1218,7 +1329,6 @@ textarea.form-control {
 				a{
 					color: rgba(255,255,255,.6);
 					span{
-						// color: $white;
 						color: rgba(255,255,255,.6);
 					}
 				}
@@ -1245,7 +1355,7 @@ textarea.form-control {
 	.ftco-heading-2 {
 		font-size: 17px;
 		font-weight: 400;
-		color: $black;
+		color: var(--text-muted);
 	}
 }
 
@@ -1300,7 +1410,6 @@ textarea.form-control {
 // Map
 
 #map {
-	// height: 400px;
 	width: 100%;
 	@include media-breakpoint-down(sm) {
 		height: 300px;
@@ -1342,7 +1451,7 @@ textarea.form-control {
 		display: block;
 		margin-bottom: 5px;
 		text-transform: uppercase;
-		color: rgba(0,0,0,1);
+		color: var(--text-primary);
 		letter-spacing: 3px;
 	}
 	h1.big{
@@ -1350,7 +1459,7 @@ textarea.form-control {
 		top: 0px;
 		left: 0;
 		font-size: 7vw;
-		color: rgba(255,255,255,.1);
+		color: rgba(255,255,255,.03);
 		z-index: -1;
 		font-weight: 900;
 		&.big-2{
@@ -1401,9 +1510,9 @@ textarea.form-control {
 .mfp-with-zoom.mfp-bg {
   opacity: 0;
   -webkit-backface-visibility: hidden;
-  -webkit-transition: all 0.3s ease-out; 
-  -moz-transition: all 0.3s ease-out; 
-  -o-transition: all 0.3s ease-out; 
+  -webkit-transition: all 0.3s ease-out;
+  -moz-transition: all 0.3s ease-out;
+  -o-transition: all 0.3s ease-out;
   transition: all 0.3s ease-out;
 }
 
@@ -1414,7 +1523,7 @@ textarea.form-control {
     opacity: 0.8;
 }
 
-.mfp-with-zoom.mfp-removing .mfp-container, 
+.mfp-with-zoom.mfp-removing .mfp-container,
 .mfp-with-zoom.mfp-removing.mfp-bg {
   opacity: 0;
 }
@@ -1450,7 +1559,7 @@ textarea.form-control {
 		span{
 			display: block;
 			font-size: 16px;
-			color: rgba(0,0,0,.8);
+			color: var(--text-secondary);
 		}
 	}
 	.counter-wrap{
@@ -1471,7 +1580,7 @@ textarea.form-control {
 	}
 }
 
-//blocks 
+//blocks
 .block-20 {
 	overflow: hidden;
 	background-size: cover;
@@ -1498,7 +1607,7 @@ textarea.form-control {
 			margin-bottom: 16px;
 			font-weight: 500;
 			a {
-				color: $black;
+				color: var(--text-primary);
 				&:hover, &:focus, &:active {
 					color: $primary;
 				}
@@ -1528,7 +1637,7 @@ textarea.form-control {
 	ul {
 		padding: 0;
 		li {
-			
+
 			&, > a {
 				display: table;
 				line-height: 1.5;
@@ -1547,7 +1656,7 @@ textarea.form-control {
 				padding-top: 2px;
 				color: rgba($white, 1);
 			}
-			
+
 		}
 	}
 }
@@ -1568,7 +1677,7 @@ textarea.form-control {
 			font-size: 16px;
 		}
 	}
-} 
+}
 
 .block-27 {
 	ul {
@@ -1586,7 +1695,7 @@ textarea.form-control {
 				height: 40px;
 				line-height: 40px;
 				border-radius: 50%;
-				border: 1px solid lighten($black,80%);
+				border: 1px solid var(--border-color);
 			}
 			&.active {
 				a, span {
@@ -1604,7 +1713,7 @@ textarea.form-control {
 	.contact-info{
 		p{
 			a{
-				color: lighten($black,10%);
+				color: var(--text-primary);
 			}
 			span{}
 		}
@@ -1612,6 +1721,7 @@ textarea.form-control {
 	.box{
 		width: 100%;
 		display: block;
+		background: var(--bg-surface);
 		@include border-radius(4px);
 		@include media-breakpoint-down(md){
 			margin-bottom: 30px;
@@ -1690,7 +1800,7 @@ textarea.form-control {
 			font-size: 18px;
 			font-weight: 300;
 			a {
-				color: $black;
+				color: var(--text-primary);
 				&:hover, &:active, &:focus {
 					color: $primary;
 				}
@@ -1701,7 +1811,7 @@ textarea.form-control {
 				display: inline-block;
 				margin-right: 5px;
 				a {
-					color: lighten($black, 30%);
+					color: var(--text-secondary);
 					font-size: 12px;
 					text-transform: uppercase;
 					letter-spacing: 1px;
@@ -1742,7 +1852,7 @@ textarea.form-control {
 		border: 1px solid rgba(255,255,255,.2);
 		font-size :11px;
 		&:hover {
-			border: 1px solid #000;
+			border: 1px solid rgba(255,255,255,.5);
 		}
 	}
 }
@@ -1785,15 +1895,14 @@ textarea.form-control {
 				text-transform: uppercase;
 				font-size: 13px;
 				letter-spacing: .1em;
-				color: rgba(255,255,255,.3);
 				color: $primary;
 				font-weight: 600;
 				margin-bottom: 20px;
 			}
 			.reply {
 				padding: 5px 10px;
-				background: rgba(0,0,0,.1);
-				color: $black;
+				background: rgba(255,255,255,.1);
+				color: var(--text-primary);
 				text-transform: uppercase;
 				font-size: 12px;
 				letter-spacing: .1em;
@@ -1801,7 +1910,7 @@ textarea.form-control {
 				border-radius: 4px;
 				&:hover {
 					color: $white;
-					background: lighten($black, 0%);
+					background: $primary;
 				}
 			}
 		}
@@ -1809,8 +1918,6 @@ textarea.form-control {
 }
 
 .search-form {
-	// background: lighten($black, 95%);
-
 	.form-group {
 		position: relative;
 		margin-bottom: 0;
@@ -1861,7 +1968,7 @@ textarea.form-control {
 		}
 		a {
 			display: block;
-			color: $black;
+			color: var(--text-primary);
 			span {
 				position: absolute;
 				right: 0;
@@ -1874,7 +1981,7 @@ textarea.form-control {
 		}
 		&.active {
 			a {
-				color: $black;
+				color: var(--text-primary);
 				font-style: italic;
 			}
 		}
@@ -1890,10 +1997,10 @@ textarea.form-control {
 	left:  50%;
 	top: 50%;
 	transform: translate(-50%, -50%);
-	background-color: rgba(255,255,255,0.9);
+	background-color: var(--bg-overlay);
 	box-shadow: 0px 24px 64px rgba(0,0,0,0.24);
 	border-radius:16px;
-	opacity: 0; 
+	opacity: 0;
 	visibility: hidden;
 	transition: opacity .2s ease-out, visibility 0s linear .2s;
 	z-index:1000;
@@ -1906,7 +2013,7 @@ textarea.form-control {
 	width:  100%;
 	height: 100%;
 	transform: none;
-	background-color: #fff;
+	background-color: var(--bg-body);
 	border-radius: 0;
 	box-shadow: none;
 }

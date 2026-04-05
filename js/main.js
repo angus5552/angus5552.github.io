@@ -1,3 +1,11 @@
+// 테마 토글 (페이지 렌더링 전 즉시 적용)
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+
  AOS.init({
  	duration: 800,
  	easing: 'slide'
@@ -331,6 +339,40 @@ TxtRotate.prototype.tick = function() {
 };
 
 window.onload = function() {
+  // 재직기간 자동 계산
+  var durations = document.getElementsByClassName('duration');
+  for (var d = 0; d < durations.length; d++) {
+    var el = durations[d];
+    var startStr = el.getAttribute('data-start');
+    var endStr = el.getAttribute('data-end');
+    var ongoing = el.getAttribute('data-ongoing') === 'true';
+
+    if (startStr) {
+      var startParts = startStr.split('-');
+      var startDate = new Date(parseInt(startParts[0]), parseInt(startParts[1]) - 1);
+      var endDate;
+
+      if (ongoing) {
+        endDate = new Date();
+      } else if (endStr) {
+        var endParts = endStr.split('-');
+        endDate = new Date(parseInt(endParts[0]), parseInt(endParts[1]) - 1);
+      } else {
+        continue;
+      }
+
+      var months = (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth());
+      var years = Math.floor(months / 12);
+      var remainMonths = months % 12;
+
+      var text = '';
+      if (years > 0) text += years + '년 ';
+      if (remainMonths > 0) text += remainMonths + '개월';
+      if (text === '') text = '1개월 미만';
+      el.textContent = text.trim();
+    }
+  }
+
   var elements = document.getElementsByClassName('txt-rotate');
   for (var i=0; i<elements.length; i++) {
     var toRotate = elements[i].getAttribute('data-rotate');
@@ -342,10 +384,29 @@ window.onload = function() {
   // INJECT CSS
   var css = document.createElement("style");
   css.type = "text/css";
-  css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #666 }";
+  css.innerHTML = ".txt-rotate > .wrap { border-right: 0.08em solid #999 }";
   document.body.appendChild(css);
 };
 
+	// 테마 토글 버튼
+	$('#theme-toggle').on('click', function() {
+		var html = document.documentElement;
+		var icon = document.getElementById('theme-icon');
+		if (html.getAttribute('data-theme') === 'light') {
+			html.removeAttribute('data-theme');
+			localStorage.setItem('theme', 'dark');
+			icon.innerHTML = '&#9790;';
+		} else {
+			html.setAttribute('data-theme', 'light');
+			localStorage.setItem('theme', 'light');
+			icon.innerHTML = '&#9728;';
+		}
+	});
+
+	// 페이지 로드 시 아이콘 동기화
+	if (document.documentElement.getAttribute('data-theme') === 'light') {
+		document.getElementById('theme-icon').innerHTML = '&#9728;';
+	}
 
 })(jQuery);
 
